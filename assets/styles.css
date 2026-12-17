@@ -2349,6 +2349,448 @@ h2::after {
   line-height: 1.7;
 }
 
+/* トップ：共通 */
+.home-lead {
+  margin: 8px auto 0;
+  color: #5d534d;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.home-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 48px;
+  padding: 12px 4px;
+  color: #b66f84;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.home-more .news-arrow {
+  color: #c06f89;
+}
+
+.home-more:hover .news-arrow {
+  width: 44px;
+}
+
+/* トップ：カウンセラー */
+.home-counselor {
+  background: linear-gradient(180deg, #fffaf6 0%, #fffdf9 100%);
+}
+
+.home-counselor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 920px;
+  margin: 48px auto 0;
+  text-align: left;
+}
+
+.home-counselor-card {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 28px;
+  border: 1px solid #eadfd6;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 24px 50px -36px rgba(107, 91, 77, 0.45);
+  transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease;
+}
+
+.home-counselor-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -34px rgba(107, 91, 77, 0.55);
+}
+
+/* アーチ型の写真 */
+.home-counselor-photo {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 999px 999px 6px 6px;
+  background: #fbeff1;
+}
+
+.home-counselor-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.9s cubic-bezier(.2,.8,.2,1);
+}
+
+.home-counselor-card:hover .home-counselor-photo img {
+  transform: scale(1.04);
+}
+
+.home-counselor-body {
+  display: grid;
+  gap: 10px;
+}
+
+.home-counselor-role {
+  color: #c06f89;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.home-counselor-name {
+  color: #4f4640;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.home-counselor-quote {
+  padding-top: 12px;
+  border-top: 1px solid rgba(198, 138, 157, 0.25);
+  color: #6a5d55;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+/* トップ：お客様の声 */
+.home-voices {
+  background: #fffdf9;
+}
+
+.home-voices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1040px;
+  margin: 48px auto 0;
+  text-align: left;
+}
+
+.home-voice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 0;
+  padding: 40px 28px 28px;
+  border: 1px solid #f1e6e0;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(252, 232, 239, 0.7), transparent 55%),
+    #fff;
+}
+
+.home-voice-mark {
+  position: absolute;
+  top: 6px;
+  left: 20px;
+  color: rgba(198, 138, 157, 0.35);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 72px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.home-voice blockquote {
+  position: relative;
+  margin: 0;
+  color: #4f4640;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.home-voice figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(107, 91, 77, 0.12);
+  color: #8b7b70;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.home-voice figcaption img {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #eadfd6;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background: #fff;
+}
+
+/* トップ：料金の目安 */
+.home-price-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 820px;
+  margin: 48px auto 0;
+  border-top: 1px solid rgba(107, 91, 77, 0.18);
+  border-bottom: 1px solid rgba(107, 91, 77, 0.18);
+}
+
+.home-price-stats > div {
+  padding: 32px 12px;
+}
+
+.home-price-stats > div + div {
+  border-left: 1px solid rgba(107, 91, 77, 0.12);
+}
+
+.home-price-stats dt {
+  color: #8b7b70;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.home-price-stats dt small {
+  font-size: 11px;
+}
+
+.home-price-stats dd {
+  margin: 10px 0 0;
+  color: #6b5b4d;
+  font-size: 15px;
+}
+
+.home-price-num {
+  margin-right: 2px;
+  color: #b66f84;
+  font-family: "Cormorant Garamond", "Noto Serif JP", serif;
+  font-size: 48px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.home-price-plans {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 28px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-price-plans li {
+  padding: 6px 16px;
+  border: 1px solid rgba(198, 138, 157, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: #6b5b4d;
+  font-size: 13px;
+}
+
+/* トップ：最後の相談導線 */
+.home-cta {
+  padding: 100px 20px 110px;
+  background: #fffdf9;
+}
+
+.home-cta-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 28px;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(252, 226, 234, 0.95), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(243, 226, 210, 0.8), transparent 55%),
+    #fff8f4;
+  box-shadow: 0 30px 60px -40px rgba(107, 91, 77, 0.45);
+}
+
+.home-cta-inner h2 {
+  margin-top: 6px;
+}
+
+.home-cta-inner > p {
+  margin: 8px 0 0;
+  color: #5d534d;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.home-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 280px;
+  margin-top: 36px;
+  padding: 18px 36px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7fd57f, #5fc35f);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  box-shadow: 0 14px 30px -12px rgba(83, 166, 93, 0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -12px rgba(83, 166, 93, 0.7);
+}
+
+.home-cta-inner .home-cta-meta {
+  margin-top: 16px;
+  color: #8b7b70;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.home-cta-sub {
+  display: inline-block;
+  margin-top: 12px;
+  color: #b66f84;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* スマホ下部の固定相談ボタン */
+.sticky-cta {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .home-counselor-grid,
+  .home-voices-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 36px;
+  }
+
+  .home-counselor-card {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .home-counselor-name {
+    font-size: 19px;
+  }
+
+  .home-voice {
+    padding: 36px 22px 22px;
+  }
+
+  .home-voice blockquote {
+    font-size: 14px;
+  }
+
+  .home-price-stats > div {
+    padding: 24px 4px;
+  }
+
+  .home-price-num {
+    font-size: 34px;
+  }
+
+  .home-price-stats dd {
+    font-size: 12px;
+  }
+
+  .home-price-stats dt {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .home-price-stats dt small {
+    display: block;
+    font-size: 10px;
+  }
+
+  .home-price-stats dt {
+    min-height: 3em;
+  }
+
+  .home-more {
+    margin-top: 32px;
+  }
+
+  .home-cta {
+    padding: 64px 16px 72px;
+  }
+
+  .home-cta-inner {
+    padding: 48px 20px;
+  }
+
+  .home-cta-btn {
+    min-width: 0;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: flex;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 253, 249, 0.94);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(234, 223, 214, 0.9);
+    box-shadow: 0 -10px 30px rgba(107, 91, 77, 0.08);
+    transform: translateY(110%);
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .sticky-cta.is-shown {
+    transform: translateY(0);
+  }
+
+  .sticky-cta a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .sticky-cta-sub {
+    flex: 0 0 34%;
+    border: 1px solid rgba(198, 138, 157, 0.45);
+    background: #fff;
+    color: #b66f84;
+  }
+
+  .sticky-cta-line {
+    flex: 1;
+    background: linear-gradient(135deg, #7fd57f, #5fc35f);
+    color: #fff;
+    box-shadow: 0 8px 18px -8px rgba(83, 166, 93, 0.6);
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+
+  /* 固定ボタンでフッターが隠れないように */
+  body.has-sticky-cta .footer {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
 /* よくあるご質問 */
 .faq-section {
   max-width: 860px;

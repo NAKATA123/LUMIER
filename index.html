@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Noto+Serif+JP:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="/assets/images/hero.webp" fetchpriority="high">
-    <link rel="stylesheet" href="/assets/styles.css?v=20261217c">
+    <link rel="stylesheet" href="/assets/styles.css?v=20261217d">
     <meta name="google-site-verification" content="G7DNBS_I5qKWVGU37eCGv799M4Klrm9WXLEx1fXyvh0" />
   </head>
   
@@ -108,6 +108,35 @@
             <span class="about-point-copy">過去を隠すものではなく、あなたらしい幸せを考える手がかりにします。</span>
           </li>
         </ul>
+      </section>
+
+      <section id="counselor" class="home-counselor" aria-labelledby="counselor-title">
+        <span class="section-kicker">Counselor</span>
+        <h2 id="counselor-title">カウンセラーのご紹介</h2>
+        <p class="home-lead"><span class="text-chunk">ふたりのカウンセラーが、</span><span class="text-chunk">ご相談からご成婚まで寄り添います。</span></p>
+        <div class="home-counselor-grid">
+          <a href="/about/" class="home-counselor-card">
+            <span class="home-counselor-photo">
+              <img src="/assets/images/staff/umehara-teruko.webp" width="900" height="1239" loading="lazy" decoding="async" alt="カウンセラー 梅原照子">
+            </span>
+            <span class="home-counselor-body">
+              <span class="home-counselor-role">Counselor</span>
+              <strong class="home-counselor-name">梅原 照子</strong>
+              <span class="home-counselor-quote">表面的な条件だけでなく、お人柄や目に見えない価値観を何よりも大切にしています。</span>
+            </span>
+          </a>
+          <a href="/about/" class="home-counselor-card">
+            <span class="home-counselor-photo">
+              <img src="/assets/images/staff/rina.webp" width="900" height="900" loading="lazy" decoding="async" alt="カウンセラー 理奈">
+            </span>
+            <span class="home-counselor-body">
+              <span class="home-counselor-role">Counselor</span>
+              <strong class="home-counselor-name">理奈</strong>
+              <span class="home-counselor-quote">結婚を急かすのではなく、揺れているあなたに寄り添う存在でいたいと思っています。</span>
+            </span>
+          </a>
+        </div>
+        <a href="/about/" class="home-more">カウンセラーのご紹介を見る <span class="news-arrow" aria-hidden="true"></span></a>
       </section>
 
       <section id="news" class="news-section" aria-labelledby="news-title">
@@ -333,6 +362,76 @@
           </div>
         </div>
       </section>
+
+      <section id="voices" class="home-voices" aria-labelledby="voices-title">
+        <span class="section-kicker">Voices</span>
+        <h2 id="voices-title">お客様の声</h2>
+        <div class="home-voices-grid">
+          <figure class="home-voice">
+            <span class="home-voice-mark" aria-hidden="true">“</span>
+            <blockquote>お見合いの時も希望や不安を丁寧に聞いてくださり、入会して3回目のお見合いで素敵な方と出会うことができました。</blockquote>
+            <figcaption>
+              <img src="/assets/images/members/female-01.jpg?v=20260530d" width="481" height="640" loading="lazy" decoding="async" alt="">
+              <span>大阪市 Aさん</span>
+            </figcaption>
+          </figure>
+          <figure class="home-voice">
+            <span class="home-voice-mark" aria-hidden="true">“</span>
+            <blockquote>迷った時に一人で抱え込まず相談できたことが、私にはとても大きかったです。</blockquote>
+            <figcaption>
+              <img src="/assets/images/members/male-02.jpg?v=20260530d" width="481" height="640" loading="lazy" decoding="async" alt="">
+              <span>仙台市 Uさん</span>
+            </figcaption>
+          </figure>
+          <figure class="home-voice">
+            <span class="home-voice-mark" aria-hidden="true">“</span>
+            <blockquote>入会してから半年ほどで、この人だと思える女性に出会えました。</blockquote>
+            <figcaption>
+              <img src="/assets/images/members/male-04.jpg?v=20260530d" width="481" height="640" loading="lazy" decoding="async" alt="">
+              <span>塩竈市 Nさん</span>
+            </figcaption>
+          </figure>
+        </div>
+        <a href="/voices/" class="home-more">お客様の声をもっと見る <span class="news-arrow" aria-hidden="true"></span></a>
+      </section>
+
+      <section id="price" class="home-price gray" aria-labelledby="price-title">
+        <span class="section-kicker">Price</span>
+        <h2 id="price-title">料金の目安</h2>
+        <p class="home-lead"><span class="text-chunk">あなたの状況に合わせて、</span><span class="text-chunk">4つのプランからお選びいただけます。</span></p>
+        <dl class="home-price-stats">
+          <div>
+            <dt>月会費</dt>
+            <dd><span class="home-price-num">6,500</span>円〜</dd>
+          </div>
+          <div>
+            <dt>初期手数料<small>（入会金込み）</small></dt>
+            <dd><span class="home-price-num">15,000</span>円〜</dd>
+          </div>
+          <div>
+            <dt>解約金</dt>
+            <dd><span class="home-price-num">0</span>円</dd>
+          </div>
+        </dl>
+        <ul class="home-price-plans">
+          <li>婚活スタートコース</li>
+          <li>お任せコース</li>
+          <li>迷い人プラン</li>
+          <li>U25お得プラン</li>
+        </ul>
+        <a href="/price/" class="home-more">料金プランを詳しく見る <span class="news-arrow" aria-hidden="true"></span></a>
+      </section>
+
+      <section id="contact" class="home-cta" aria-labelledby="contact-title">
+        <div class="home-cta-inner">
+          <span class="section-kicker">Free Consultation</span>
+          <h2 id="contact-title">まずは、話してみることから。</h2>
+          <p><span class="text-chunk">まだ答えが出ていなくても大丈夫です。</span><span class="text-chunk">無理に入会をお勧めすることはありません。</span></p>
+          <a href="https://line.me/R/ti/p/@214sfchk" class="home-cta-btn" target="_blank" rel="noopener">LINEで無料相談する</a>
+          <p class="home-cta-meta"><span class="text-chunk">受付 9:00〜20:00（定休日なし）</span><span class="text-chunk">・オンライン全国対応</span></p>
+          <a href="/faq/" class="home-cta-sub">よくあるご質問を見る</a>
+        </div>
+      </section>
     </main>
 
     <div class="news-modal" id="news-modal" aria-hidden="true">
@@ -380,7 +479,7 @@
         <small>© Bridal Salon LUMIER.</small>
       </div>
     </footer>
-    <script src="/assets/site.js" defer></script>
+    <script src="/assets/site.js?v=20261217d" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f827304b5f94091a79a53c504e571a5"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>

@@ -231,7 +231,31 @@ function initCardTilt() {
   });
 }
 
+function initStickyCta() {
+  // スマホのみ表示（CSS側で768px以下だけ見える）。少しスクロールしたら出す
+  const cta = document.createElement("div");
+  cta.className = "sticky-cta";
+  const onPrice = location.pathname.startsWith("/price");
+  cta.innerHTML = onPrice
+    ? '<a href="/faq/" class="sticky-cta-sub">よくある質問</a>'
+    : '<a href="/price/" class="sticky-cta-sub">料金を見る</a>';
+  cta.insertAdjacentHTML(
+    "beforeend",
+    '<a href="https://line.me/R/ti/p/@214sfchk" class="sticky-cta-line" target="_blank" rel="noopener">LINEで無料相談</a>'
+  );
+  document.body.appendChild(cta);
+  document.body.classList.add("has-sticky-cta");
+
+  function update() {
+    cta.classList.toggle("is-shown", window.scrollY > 360);
+  }
+
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
 initHeaderMotion();
+initStickyCta();
 initHeroFlecks();
 initRevealMotion();
 initNewsJournal();
