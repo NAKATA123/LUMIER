@@ -135,21 +135,22 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #8edb8e, #6bcf6b);
-  color: #fff;
-  padding: 10px 14px;
-  border-radius: 20px;
+  border: 1px solid rgba(192, 111, 137, 0.5);
+  background: rgba(255, 255, 255, 0.6);
+  color: #b66f84;
+  padding: 9px 16px;
+  border-radius: 999px;
   font-size: 13px;
   line-height: 1.4;
+  letter-spacing: 0.5px;
   white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .line-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(83, 166, 93, 0.22);
+  background: #c06f89;
+  color: #fff;
 }
 
 .menu-toggle {
@@ -1524,7 +1525,7 @@ h2::after {
 }
 
 .footer .line-btn {
-  color: #fff;
+  background: transparent;
 }
 
 .footer-bottom {
@@ -2626,22 +2627,20 @@ h2::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 280px;
+  min-width: 260px;
   margin-top: 36px;
-  padding: 18px 36px;
+  padding: 15px 34px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #7fd57f, #5fc35f);
+  background: #b9798d;
   color: #fff;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 15px;
   letter-spacing: 2px;
-  box-shadow: 0 14px 30px -12px rgba(83, 166, 93, 0.6);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 10px 24px -14px rgba(150, 90, 105, 0.6);
+  transition: background 0.25s ease;
 }
 
 .home-cta-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 36px -12px rgba(83, 166, 93, 0.7);
+  background: #a8687c;
 }
 
 .home-cta-inner .home-cta-meta {
@@ -2743,7 +2742,7 @@ h2::after {
     z-index: 900;
     display: flex;
     gap: 10px;
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
     background: rgba(255, 253, 249, 0.94);
     backdrop-filter: blur(10px);
     border-top: 1px solid rgba(234, 223, 214, 0.9);
@@ -2760,10 +2759,9 @@ h2::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 46px;
+    min-height: 40px;
     border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13px;
     letter-spacing: 1px;
   }
 
@@ -2776,9 +2774,8 @@ h2::after {
 
   .sticky-cta-line {
     flex: 1;
-    background: linear-gradient(135deg, #7fd57f, #5fc35f);
+    background: #b9798d;
     color: #fff;
-    box-shadow: 0 8px 18px -8px rgba(83, 166, 93, 0.6);
   }
 
   .footer-links {
@@ -2787,7 +2784,7 @@ h2::after {
 
   /* 固定ボタンでフッターが隠れないように */
   body.has-sticky-cta .footer {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
   }
 }
 

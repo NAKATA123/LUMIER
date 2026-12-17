@@ -241,13 +241,26 @@ function initStickyCta() {
     : '<a href="/price/" class="sticky-cta-sub">料金を見る</a>';
   cta.insertAdjacentHTML(
     "beforeend",
-    '<a href="https://line.me/R/ti/p/@214sfchk" class="sticky-cta-line" target="_blank" rel="noopener">LINEで無料相談</a>'
+    '<a href="https://line.me/R/ti/p/@214sfchk" class="sticky-cta-line" target="_blank" rel="noopener">LINEで相談</a>'
   );
   document.body.appendChild(cta);
   document.body.classList.add("has-sticky-cta");
 
+  // 相談ブロックやフッターが見えている間は重ねて出さない
+  const blockers = document.querySelectorAll("#contact, .footer");
+  let blocked = false;
+  if ("IntersectionObserver" in window && blockers.length) {
+    const visible = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      blocked = visible.size > 0;
+      update();
+    });
+    blockers.forEach((el) => io.observe(el));
+  }
+
   function update() {
-    cta.classList.toggle("is-shown", window.scrollY > 360);
+    cta.classList.toggle("is-shown", window.scrollY > 360 && !blocked);
   }
 
   update();
