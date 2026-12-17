@@ -13,8 +13,8 @@
     <meta property="og:site_name" content="ブライダルサロンルミエール">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/styles.css?v=20260605">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Noto+Serif+JP:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/styles.css?v=20261217">
     <meta name="google-site-verification" content="G7DNBS_I5qKWVGU37eCGv799M4Klrm9WXLEx1fXyvh0" />
   </head>
   
@@ -108,13 +108,15 @@
           <h2 id="news-title">お知らせ</h2>
           <p><span class="text-chunk">日々のお知らせや、</span><span class="text-chunk">婚活の小さなヒントをお届けします。</span></p>
         </div>
-        <div class="news-stage" aria-label="ニュース記事スライダー">
+        <div class="news-journal">
           <button
             type="button"
-            class="news-card"
+            class="news-feature"
+            data-no="01"
             data-news-card
+            data-category="Guide"
             data-title="結婚相談所って、実際どんなところ？"
-            data-date="2026.05.20"
+            data-date="2026.12.10"
             data-body="「敷居が高そう」「勧誘されそう」「モテない人が行くところでしょ」
 
 結婚相談所に対して、そんなイメージを持っている人は少なくありません。
@@ -129,20 +131,27 @@
 気になっているなら、一度来てみてください。
 「まだ迷ってる」「入会するかわからない」でも大丈夫です。"
           >
-            <span class="news-paper-label">Issue 01</span>
-            <span class="news-date">2026.05.20</span>
-            <strong>結婚相談所って、実際どんなところ？</strong>
-            <span class="news-rule"></span>
-            <span class="news-copy">「敷居が高そう」そんなイメージ、来てみると変わります。</span>
-            <span class="news-thumb"></span>
+            <span class="news-feature-top" aria-hidden="true">
+              <span class="news-feature-badge">Latest</span>
+              <span class="news-feature-label">Lumier Journal</span>
+            </span>
+            <span class="news-feature-body">
+              <span class="news-meta"><span class="news-cat">Guide</span><time datetime="2026-12-10">2026.12.10</time></span>
+              <strong class="news-title">結婚相談所って、実際どんなところ？</strong>
+              <span class="news-excerpt">「敷居が高そう」そんなイメージ、来てみると変わります。</span>
+            </span>
+            <span class="news-more">Read more <span class="news-arrow"></span></span>
           </button>
-          <button
-            type="button"
-            class="news-card"
-            data-news-card
-            data-title="アプリと相談所、何が違うの？"
-            data-date="2026.05.12"
-            data-body="アプリを試したけどうまくいかなかった。そういう方が、ルミエールに来る方の中でも多いです。
+          <ol class="news-list">
+            <li>
+              <button
+                type="button"
+                class="news-row"
+                data-news-card
+                data-category="Column"
+                data-title="アプリと相談所、何が違うの？"
+                data-date="2026.11.19"
+                data-body="アプリを試したけどうまくいかなかった。そういう方が、ルミエールに来る方の中でも多いです。
 
 違いは大きく2つあって、
 
@@ -153,21 +162,24 @@
 迷ったとき・落ち込んだときに話せる人がいるかどうかは、思っているより大きいです。
 
 費用はアプリより高くなります。でもそれは、真剣な人だけが集まる環境と、伴走してくれる人の存在に対してのものだと思っています。"
-          >
-            <span class="news-paper-label">Issue 02</span>
-            <span class="news-date">2026.05.12</span>
-            <strong>アプリと相談所、何が違うの？</strong>
-            <span class="news-rule"></span>
-            <span class="news-copy">アプリで会う人と、相談所で会う人は何が違うのか。</span>
-            <span class="news-thumb"></span>
-          </button>
-          <button
-            type="button"
-            class="news-card"
-            data-news-card
-            data-title="初回相談って、何を話すんだろう"
-            data-date="2026.04.28"
-            data-body="「まだ入会するか決めてないのに行っていいのかな」「何を準備すればいいんだろう」
+              >
+                <span class="news-row-no" aria-hidden="true">02</span>
+                <span class="news-row-main">
+                  <span class="news-meta"><span class="news-cat">Column</span><time datetime="2026-11-19">2026.11.19</time></span>
+                  <strong class="news-title">アプリと相談所、何が違うの？</strong>
+                </span>
+                <span class="news-arrow" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="news-row"
+                data-news-card
+                data-category="Guide"
+                data-title="初回相談って、何を話すんだろう"
+                data-date="2026.10.24"
+                data-body="「まだ入会するか決めてないのに行っていいのかな」「何を準備すればいいんだろう」
 
 そんな心配はいりません。準備ゼロで来る方がほとんどです。
 
@@ -176,21 +188,24 @@
 よく話題になるのは、今どんな生活をしているか、結婚についてどんなイメージを持っているか、これまで婚活で感じてきたことなど。査定されるような場ではないので、思ったことをそのまま話してもらえたらと思っています。
 
 相談の後に、無理に次のステップを勧めることもしません。来てみて、雰囲気を確かめるだけでもいいです。"
-          >
-            <span class="news-paper-label">Issue 03</span>
-            <span class="news-date">2026.04.28</span>
-            <strong>初回相談って、何を話すんだろう</strong>
-            <span class="news-rule"></span>
-            <span class="news-copy">準備ゼロで来る方がほとんど。査定の場ではありません。</span>
-            <span class="news-thumb"></span>
-          </button>
-          <button
-            type="button"
-            class="news-card"
-            data-news-card
-            data-title="40代からの婚活、遅すぎる？"
-            data-date="2026.04.10"
-            data-body="「もう遅いかな」と思って、踏み出せずにいる方は多いです。
+              >
+                <span class="news-row-no" aria-hidden="true">03</span>
+                <span class="news-row-main">
+                  <span class="news-meta"><span class="news-cat">Guide</span><time datetime="2026-10-24">2026.10.24</time></span>
+                  <strong class="news-title">初回相談って、何を話すんだろう</strong>
+                </span>
+                <span class="news-arrow" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="news-row"
+                data-news-card
+                data-category="Column"
+                data-title="40代からの婚活、遅すぎる？"
+                data-date="2026.09.08"
+                data-body="「もう遅いかな」と思って、踏み出せずにいる方は多いです。
 
 でも実際、結婚相談所の会員のうち40代以上は約4〜5割。思っているより、同じ年代の人がたくさんいます。
 
@@ -199,31 +214,35 @@
 再婚を考えている方も、過去の経験があるぶん、次はどんな関係を築きたいかが具体的にイメージできている。それは強みです。
 
 「今さら」ではなく「今だから」できる婚活があると、ルミエールに来る方たちを見ていて思います。"
-          >
-            <span class="news-paper-label">Issue 04</span>
-            <span class="news-date">2026.04.10</span>
-            <strong>40代からの婚活、遅すぎる？</strong>
-            <span class="news-rule"></span>
-            <span class="news-copy">「今さら」ではなく「今だから」できる婚活があります。</span>
-            <span class="news-thumb"></span>
-          </button>
-          <button
-            type="button"
-            class="news-card"
-            data-news-card
-            data-title="春のご成婚レポート"
-            data-date="2026.03.22"
-            data-body="春にご成婚されたお二人の活動を振り返りました。焦らず、気持ちを確かめながら進めたことが印象的でした。"
-          >
-            <span class="news-paper-label">Issue 05</span>
-            <span class="news-date">2026.03.22</span>
-            <strong>春のご成婚レポート</strong>
-            <span class="news-rule"></span>
-            <span class="news-copy">焦らず進めたお二人の、静かなご成婚です。</span>
-            <span class="news-thumb"></span>
-          </button>
+              >
+                <span class="news-row-no" aria-hidden="true">04</span>
+                <span class="news-row-main">
+                  <span class="news-meta"><span class="news-cat">Column</span><time datetime="2026-09-08">2026.09.08</time></span>
+                  <strong class="news-title">40代からの婚活、遅すぎる？</strong>
+                </span>
+                <span class="news-arrow" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="news-row"
+                data-news-card
+                data-category="Report"
+                data-title="春のご成婚レポート"
+                data-date="2026.07.26"
+                data-body="春にご成婚されたお二人の活動を振り返りました。焦らず、気持ちを確かめながら進めたことが印象的でした。"
+              >
+                <span class="news-row-no" aria-hidden="true">05</span>
+                <span class="news-row-main">
+                  <span class="news-meta"><span class="news-cat">Report</span><time datetime="2026-07-26">2026.07.26</time></span>
+                  <strong class="news-title">春のご成婚レポート</strong>
+                </span>
+                <span class="news-arrow" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ol>
         </div>
-        <div class="news-dots" id="news-dots"></div>
       </section>
 
       <section id="flow" class="gray flow-section">
@@ -312,7 +331,10 @@
       <div class="news-modal-panel" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
         <button type="button" class="news-modal-close" id="news-modal-close" aria-label="記事を閉じる">×</button>
         <img id="news-modal-image" class="news-modal-image" alt="" hidden>
-        <span class="news-modal-date" id="news-modal-date"></span>
+        <div class="news-modal-meta news-meta">
+          <span class="news-cat" id="news-modal-category"></span>
+          <span class="news-modal-date" id="news-modal-date"></span>
+        </div>
         <h2 id="news-modal-title"></h2>
         <p id="news-modal-body"></p>
       </div>

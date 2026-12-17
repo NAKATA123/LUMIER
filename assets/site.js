@@ -60,7 +60,8 @@ function initRevealMotion() {
     ".about-copy",
     ".about-points",
     ".news-heading",
-    ".news-stage",
+    ".news-feature",
+    ".news-list li",
     ".flow-heading",
     ".flow-map",
     ".flow-item",
@@ -107,78 +108,50 @@ function initRevealMotion() {
   revealTargets.forEach((target) => observer.observe(target));
 }
 
-function initNewsSlider() {
-  const stage = document.querySelector(".news-stage");
+function initNewsJournal() {
   const cards = Array.from(document.querySelectorAll("[data-news-card]"));
   const modal = document.getElementById("news-modal");
   const modalClose = document.getElementById("news-modal-close");
   const modalTitle = document.getElementById("news-modal-title");
   const modalDate = document.getElementById("news-modal-date");
+  const modalCategory = document.getElementById("news-modal-category");
   const modalBody = document.getElementById("news-modal-body");
-  const dotsContainer = document.getElementById("news-dots");
-  if (!stage || !cards.length || !modal) return;
+  const modalImg = document.getElementById("news-modal-image");
+  if (!cards.length || !modal) return;
 
-  // data-image があればthumbにimgを注入
+  let lastTrigger = null;
+
+  // 注目記事は data-image がある時だけ写真枠を作る（なければ文字だけのカード）
   cards.forEach((card) => {
-    if (!card.dataset.image) return;
-    const thumb = card.querySelector(".news-thumb");
-    if (!thumb) return;
+    if (!card.dataset.image || !card.classList.contains("news-feature")) return;
+    const media = document.createElement("span");
+    media.className = "news-feature-media";
     const img = document.createElement("img");
     img.src = card.dataset.image;
     img.alt = "";
     img.className = "news-thumb-img";
-    thumb.appendChild(img);
+    media.appendChild(img);
+    card.prepend(media);
     card.classList.add("has-image");
   });
 
-  let activeIndex = 0;
-  let lastMove = 0;
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let touchMoved = false;
-
-  function wrapIndex(index) {
-    return (index + cards.length) % cards.length;
-  }
-
-  function getSlot(index) {
-    const raw = index - activeIndex;
-    const half = Math.floor(cards.length / 2);
-    if (raw > half) return raw - cards.length;
-    if (raw < -half) return raw + cards.length;
-    return raw;
-  }
-
-  function renderSlider() {
-    cards.forEach((card, index) => {
-      card.dataset.slot = String(getSlot(index));
-    });
-    dots.forEach((dot, index) => {
-      dot.classList.toggle("is-active", index === activeIndex);
-    });
-  }
-
-  function moveSlider(direction) {
-    activeIndex = wrapIndex(activeIndex + direction);
-    renderSlider();
-  }
-
   function openArticle(card) {
+    lastTrigger = card;
     modalTitle.textContent = card.dataset.title || "";
     modalDate.textContent = card.dataset.date || "";
+    if (modalCategory) modalCategory.textContent = card.dataset.category || "";
     modalBody.textContent = card.dataset.body || "";
-    const modalImg = document.getElementById("news-modal-image");
     if (modalImg) {
       if (card.dataset.image) {
         modalImg.src = card.dataset.image;
         modalImg.alt = card.dataset.title || "";
         modalImg.removeAttribute("hidden");
       } else {
-        modalImg.src = "";
+        modalImg.removeAttribute("src");
         modalImg.setAttribute("hidden", "");
       }
     }
-    modal.scrollTop = 0;
+    modal.querySelector(".news-modal-panel").scrollTop = 0;
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     modalClose?.focus();
@@ -187,65 +160,11 @@ function initNewsSlider() {
   function closeArticle() {
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
+    lastTrigger?.focus();
   }
 
-  // ドット生成
-  const dots = cards.map((_, index) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "news-dot";
-    dot.setAttribute("aria-label", `Issue ${index + 1}`);
-    dot.addEventListener("click", () => {
-      activeIndex = index;
-      renderSlider();
-    });
-    dotsContainer?.appendChild(dot);
-    return dot;
-  });
-
-  renderSlider();
-
-  // デスクトップ：マウスホバーナビ
-  if (!prefersReducedMotion) {
-    stage.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch") return;
-      const now = Date.now();
-      if (now - lastMove < 650) return;
-      const rect = stage.getBoundingClientRect();
-      const position = (event.clientX - rect.left) / rect.width;
-      if (position > 0.64) { moveSlider(1); lastMove = now; }
-      else if (position < 0.36) { moveSlider(-1); lastMove = now; }
-    });
-  }
-
-  // スワイプ（スマホ・タブレット）
-  stage.addEventListener("touchstart", (event) => {
-    touchStartX = event.touches[0].clientX;
-    touchStartY = event.touches[0].clientY;
-    touchMoved = false;
-  }, { passive: true });
-
-  stage.addEventListener("touchmove", (event) => {
-    const dx = Math.abs(event.touches[0].clientX - touchStartX);
-    const dy = Math.abs(event.touches[0].clientY - touchStartY);
-    if (dx > dy && dx > 8) touchMoved = true;
-  }, { passive: true });
-
-  stage.addEventListener("touchend", (event) => {
-    if (!touchMoved) return;
-    const dx = touchStartX - event.changedTouches[0].clientX;
-    const dy = touchStartY - event.changedTouches[0].clientY;
-    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
-      moveSlider(dx > 0 ? 1 : -1);
-    }
-  }, { passive: true });
-
-  // カードタップでモーダル（前面カードのみ）
   cards.forEach((card) => {
-    card.addEventListener("click", () => {
-      if (touchMoved) return;
-      if (card.dataset.slot === "0") openArticle(card);
-    });
+    card.addEventListener("click", () => openArticle(card));
   });
 
   modalClose?.addEventListener("click", closeArticle);
@@ -315,6 +234,6 @@ function initCardTilt() {
 initHeaderMotion();
 initHeroFlecks();
 initRevealMotion();
-initNewsSlider();
+initNewsJournal();
 initFlowMap();
 initCardTilt();
