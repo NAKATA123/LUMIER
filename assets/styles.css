@@ -24,6 +24,11 @@ a {
   color: inherit;
 }
 
+/* width/height属性はレイアウトずれ防止用。実際の高さはCSSで決める */
+img {
+  height: auto;
+}
+
 .text-chunk {
   display: inline-block;
 }

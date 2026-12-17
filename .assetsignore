@@ -1,0 +1,13 @@
+# Cloudflare に公開しないファイル（_redirects は公開側で必要なので除外しない）
+.git
+.gitignore
+.gitattributes
+.assetsignore
+.DS_Store
+.wrangler
+.vscode
+.idea
+.claude
+node_modules
+README.md
+wrangler.jsonc
