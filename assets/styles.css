@@ -1514,6 +1514,9 @@ h2::after {
 
 .footer-links {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 }
 
 .footer-links a {
@@ -2344,6 +2347,254 @@ h2::after {
   margin: 0 auto 10px;
   font-size: 26px;
   line-height: 1.7;
+}
+
+/* よくあるご質問 */
+.faq-section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-top: 64px;
+  text-align: left;
+}
+
+.faq-index {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 56px;
+}
+
+.faq-index a {
+  padding: 9px 20px;
+  border: 1px solid rgba(198, 138, 157, 0.35);
+  border-radius: 999px;
+  background: #fff;
+  color: #b66f84;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.faq-index a:hover {
+  background: #c06f89;
+  color: #fff;
+}
+
+.faq-group {
+  margin-bottom: 64px;
+  scroll-margin-top: 96px;
+}
+
+.faq-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(107, 91, 77, 0.22);
+}
+
+.faq-group-no {
+  color: #c9a7a9;
+  font-family: "Cormorant Garamond", "Noto Serif JP", serif;
+  font-size: 34px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.faq-group-head h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.faq-group-head h2::after {
+  display: none;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(107, 91, 77, 0.12);
+}
+
+.faq-item summary {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 48px 24px 4px;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.3s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  background: linear-gradient(90deg, rgba(252, 232, 239, 0.6), transparent);
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid #c68a9d;
+  outline-offset: 2px;
+}
+
+/* 開閉の＋／− */
+.faq-item summary::before,
+.faq-item summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 14px;
+  height: 1px;
+  background: #c06f89;
+  transition: transform 0.3s ease;
+}
+
+.faq-item summary::after {
+  transform: rotate(90deg);
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(0deg);
+}
+
+.faq-q {
+  flex: none;
+  color: #c06f89;
+  font-family: "Cormorant Garamond", "Noto Serif JP", serif;
+  font-size: 26px;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.faq-question {
+  color: #4f4640;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: 0.5px;
+}
+
+.faq-answer {
+  margin: -4px 0 0;
+  padding: 0 24px 28px 46px;
+  color: #5d534d;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.faq-answer p {
+  margin: 0 0 12px;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer a {
+  color: #b66f84;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-answer strong {
+  color: #4f4640;
+}
+
+.faq-table {
+  margin: 8px 0 16px;
+  border: 1px solid #eadfd6;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  font-size: 13px;
+}
+
+.faq-table-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #f1e8e1;
+}
+
+.faq-table-row span:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.faq-table-row small {
+  display: block;
+  color: #9a8a7f;
+  font-size: 11px;
+}
+
+.faq-table-head {
+  border-top: 0;
+  background: #fbf3f1;
+  color: #8b7b70;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.faq-cta {
+  margin-top: 24px;
+  padding: 48px 24px;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(252, 226, 234, 0.9), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(243, 226, 210, 0.7), transparent 55%),
+    #fffaf7;
+  text-align: center;
+}
+
+.faq-cta-lead {
+  margin: 0;
+  color: #6b5b4d;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+  .faq-section {
+    padding-top: 44px;
+  }
+
+  .faq-item summary {
+    gap: 12px;
+    padding: 20px 40px 20px 0;
+  }
+
+  .faq-question {
+    font-size: 15px;
+  }
+
+  .faq-answer {
+    padding: 0 4px 24px 32px;
+  }
+
+  .faq-table-row {
+    grid-template-columns: 1fr 1fr 1fr;
+    font-size: 12px;
+  }
+
+  .faq-table-row span:first-child {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+
+  .faq-table-row span:not(:first-child) {
+    text-align: left;
+  }
+
+  .faq-table-head span:first-child {
+    display: none;
+  }
 }
 
 /* 個人情報 */
